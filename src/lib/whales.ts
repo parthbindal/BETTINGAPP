@@ -747,10 +747,43 @@ export function keepScanFresh(ageMs: number | null | undefined): void {
   });
 }
 
+/*
+ * Snapshot payloads, kept in memory per server instance and keyed by snapshot id.
+ *
+ * A payload is ~2 MB of JSON and nearly every page reads the latest one (Home
+ * read all five stored ones too, for its "vs last scan" figures). Neon Free
+ * allows 5 GB of transfer a month; reading the payload on every view, search
+ * and 20-minute alerts run exhausted it on 2026-11-26, and Neon suspended the
+ * database, taking the whole site down. Now a read costs one tiny query for the
+ * latest id, and each payload crosses the network once per instance per scan.
+ *
+ * Payloads are shared between requests, so callers must treat them as
+ * read-only: copy before sorting (checked 2026-11-26: no caller mutates them).
+ */
+const payloadCache = new Map<string, Promise<WhalePayload | null>>();
+
+function payloadById(id: string): Promise<WhalePayload | null> {
+  let hit = payloadCache.get(id);
+  if (!hit) {
+    hit = db.whaleSnapshot
+      .findUnique({ where: { id }, select: { payload: true } })
+      .then((r) => (r ? (r.payload as unknown as WhalePayload) : null))
+      .catch((e) => {
+        payloadCache.delete(id); // never cache a failure
+        throw e;
+      });
+    payloadCache.set(id, hit);
+    // Only the stored snapshots are ever asked for; drop the oldest entries beyond them.
+    while (payloadCache.size > KEEP_SNAPSHOTS + 1) payloadCache.delete(payloadCache.keys().next().value!);
+  }
+  return hit;
+}
+
 export async function getWhaleWatch(): Promise<{ payload: WhalePayload; ageMs: number } | null> {
-  const row = await db.whaleSnapshot.findFirst({ orderBy: { generatedAt: "desc" } });
-  if (!row) return null;
-  return { payload: row.payload as unknown as WhalePayload, ageMs: Date.now() - row.generatedAt.getTime() };
+  const head = await db.whaleSnapshot.findFirst({ orderBy: { generatedAt: "desc" }, select: { id: true, generatedAt: true } });
+  if (!head) return null;
+  const payload = await payloadById(head.id);
+  return payload ? { payload, ageMs: Date.now() - head.generatedAt.getTime() } : null;
 }
 
 export interface WhaleHistoryPoint {
@@ -769,9 +802,11 @@ export interface WhaleHistoryPoint {
  * shows up as a change in the market.
  */
 export async function getWhaleHistory(minHolders: number): Promise<WhaleHistoryPoint[]> {
-  const rows = await db.whaleSnapshot.findMany({ orderBy: { generatedAt: "asc" }, take: KEEP_SNAPSHOTS });
-  return rows
-    .map((r) => r.payload as unknown as WhalePayload)
+  // Ids only (tiny); each payload comes from the per-instance cache above, so Home no longer pulls ~10 MB a view.
+  const heads = await db.whaleSnapshot.findMany({ orderBy: { generatedAt: "asc" }, take: KEEP_SNAPSHOTS, select: { id: true } });
+  const payloads = await Promise.all(heads.map((h) => payloadById(h.id)));
+  return payloads
+    .filter((p): p is WhalePayload => p !== null)
     .filter((p) => p.method === WHALE_METHOD)
     .map((p) => {
       const c = p.holdings.filter((h) => h.holders >= minHolders);
