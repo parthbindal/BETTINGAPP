@@ -155,7 +155,7 @@ export default async function SubscriptionPage({ searchParams }: { searchParams:
 
       <Section title="Billing history" description="Invoices issued by Stripe">
         {invoices.length ? (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full text-sm">
               <thead>
                 <tr className="text-left text-[11px] uppercase tracking-wide text-muted-foreground">

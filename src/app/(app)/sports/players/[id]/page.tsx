@@ -149,7 +149,7 @@ export default async function PlayerPage({ params, searchParams }: { params: Pro
       </div>
 
       <Section title="Game log" description={`Most recent ${Math.min(logs.length, 20)} games`}>
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full text-xs">
             <thead><tr className="text-left text-muted-foreground"><th className="py-1 font-medium">Date</th><th className="py-1 font-medium">Opp</th><th className="py-1 font-medium">H/A</th><th className="tabular py-1 text-right font-medium">Min</th>{statKeys.map((k) => <th key={k} className={cn("tabular py-1 text-right font-medium", k === stat && "text-primary")}>{statLabel(player.sport, k)}</th>)}</tr></thead>
             <tbody>

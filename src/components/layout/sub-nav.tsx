@@ -11,7 +11,7 @@ export interface SubNavItem {
 
 function Tabs({ items, pathname }: { items: SubNavItem[]; pathname: string | null }) {
   return (
-    <nav className="scrollbar-thin flex gap-1 overflow-x-auto border-b border-border/60" aria-label="Section">
+    <nav className="scrollbar-thin flex gap-1 relative overflow-x-auto border-b border-border/60" aria-label="Section">
       {items.map((i) => {
         const active = pathname === i.href;
         return (

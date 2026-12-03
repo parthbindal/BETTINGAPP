@@ -201,7 +201,7 @@ export default async function SignalPage({ params }: { params: Promise<{ tokenId
       <div className="grid gap-4 xl:grid-cols-5">
         <Section title="Every top holder" description={`The ${Math.min(holders.length, h.holders)} biggest positions on this side, with their all-time record`} className="xl:col-span-3">
           {holders.length ? (
-            <div className="-mx-1 overflow-x-auto">
+            <div className="-mx-1 relative overflow-x-auto">
               <table className="w-full min-w-[520px] text-sm">
                 <thead>
                   <tr className="border-b border-border text-left">

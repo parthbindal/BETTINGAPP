@@ -142,7 +142,7 @@ export default async function AdminSystemPage() {
 
       <Section title="Recent errors" description="Most recent 40">
         {errors.length ? (
-          <div className="overflow-x-auto">
+          <div className="relative overflow-x-auto">
             <table className="w-full text-xs">
               <thead>
                 <tr className="text-left uppercase tracking-wide text-muted-foreground">

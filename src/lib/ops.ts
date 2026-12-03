@@ -8,12 +8,17 @@ import type { Prisma } from "@/generated/prisma/client";
  * the error monitor never records them.
  */
 function isRenderControlFlow(err: unknown): boolean {
-  try {
-    unstable_rethrow(err);
-    return false;
-  } catch {
-    return true;
+  // Provider wrappers re-throw these inside their own error, so look through `cause` too.
+  for (let e: unknown = err, depth = 0; e && depth < 4; e = (e as { cause?: unknown }).cause, depth++) {
+    try {
+      unstable_rethrow(e);
+    } catch {
+      return true;
+    }
+    // A fetch cut off when a prerender completes: Next.js's own wording, seen on /markets/[ticker] on 2026-12-02.
+    if (e instanceof Error && /During prerendering, fetch\(\) rejects when the prerender is complete/.test(e.message)) return true;
   }
+  return false;
 }
 
 /** Persist an error for the admin error monitor; never throws. */

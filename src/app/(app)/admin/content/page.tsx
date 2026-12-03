@@ -57,7 +57,7 @@ export default async function AdminContentPage() {
         </Section>
       </div>
       <Section title="Academy lessons" description="Source: src/content/academy.ts. Engagement figures are live from the database.">
-        <div className="overflow-x-auto">
+        <div className="relative overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="text-left text-[11px] uppercase tracking-wide text-muted-foreground">

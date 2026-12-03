@@ -150,7 +150,7 @@ export default async function WalletPage({ params }: { params: Promise<{ address
               </div>
             )}
             {positions.length ? (
-              <div className="-mx-1 overflow-x-auto">
+              <div className="-mx-1 relative overflow-x-auto">
                 <table className="w-full min-w-[860px] text-sm">
                   <thead>
                     <tr className="border-b border-border text-left text-[11px] uppercase tracking-[0.12em] text-muted-foreground">

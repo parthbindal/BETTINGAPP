@@ -225,7 +225,7 @@ export default async function ConsensusPage({ searchParams }: { searchParams: Pr
       {/* Two visible controls: topic, and everything else behind "More filters". */}
       <div className="space-y-3">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="-mx-1 flex min-w-0 flex-1 items-center gap-2 overflow-x-auto px-1 pb-1" role="navigation" aria-label="Topic">
+          <div className="-mx-1 flex min-w-0 flex-1 items-center gap-2 relative overflow-x-auto px-1 pb-1" role="navigation" aria-label="Topic">
             <Chip to={href(params, { cat: "" })} active={!sp.cat}>All topics</Chip>
             {categories.map((c) => (
               <Chip key={c} to={href(params, { cat: c })} active={sp.cat === c}>{c}</Chip>

@@ -160,7 +160,7 @@ export default async function ActivityPage({ searchParams }: { searchParams: Pro
         <section>
           <h2 className="text-lg font-semibold tracking-tight">Traders moving together</h2>
           <p className="text-sm text-muted-foreground">Two or more top traders bought the same side within 72 hours.</p>
-          <div className="-mx-1 mt-3 flex snap-x gap-3 overflow-x-auto px-1 pb-2">
+          <div className="-mx-1 mt-3 flex snap-x gap-3 relative overflow-x-auto px-1 pb-2">
             {clusters.map((c) => (
               // Widths leave about a third of the next card in view at every size, so the strip
               // reads as scrollable instead of a row cut off a few pixels short.

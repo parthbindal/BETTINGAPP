@@ -133,7 +133,7 @@ export default async function ScannerPage({ searchParams }: { searchParams: Prom
       </p>
 
       {shown.length ? (
-        <div className="card-surface overflow-x-auto">
+        <div className="card-surface relative overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left text-[11px] uppercase tracking-wide text-muted-foreground">

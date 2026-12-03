@@ -90,7 +90,7 @@ export default function PricingPage() {
 
       <div className="mt-14">
         <h2 className="text-lg font-semibold tracking-tight">Feature comparison</h2>
-        <div className="card-surface mt-4 overflow-x-auto">
+        <div className="card-surface mt-4 relative overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-border text-left text-xs uppercase tracking-wide text-muted-foreground">

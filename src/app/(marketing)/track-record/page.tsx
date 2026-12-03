@@ -179,7 +179,7 @@ function OpenBoard({ rows }: { rows: LedgerRow[] }) {
         <div className="label-micro">{rows.length} shown</div>
       </div>
       <div className="card-surface mt-6 overflow-hidden">
-        <div className="overflow-x-auto scrollbar-thin">
+        <div className="relative overflow-x-auto scrollbar-thin">
           <table className="w-full min-w-[46rem] border-collapse text-left">
             <thead>
               <tr className="border-b border-border/60">
@@ -221,7 +221,7 @@ function SettledBoard({ rows }: { rows: LedgerRow[] }) {
         </div>
       ) : (
         <div className="card-surface mt-6 overflow-hidden">
-          <div className="overflow-x-auto scrollbar-thin">
+          <div className="relative overflow-x-auto scrollbar-thin">
             <table className="w-full min-w-[46rem] border-collapse text-left">
               <thead>
                 <tr className="border-b border-border/60">
