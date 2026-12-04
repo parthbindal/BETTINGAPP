@@ -92,7 +92,7 @@ async function HeroFigure() {
         <CountUp value={s.liveCapital} format="usd" id="home-capital" />
         <span className="figure-unit"> on {s.liveCount} live signals</span>
       </div>
-      <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+      <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
         Each one held by {CONSENSUS_MIN_WALLETS} or more of the {s.trackedWallets.toLocaleString("en-US")} traders we track, on the same side of a market still in play. Read from Polymarket <span className="font-medium text-foreground">{utcStamp(s.generatedAt)}</span>.
       </p>
     </div>
@@ -101,7 +101,7 @@ async function HeroFigure() {
 
 function HeroFigureSkeleton() {
   return (
-    <div className="mt-12 space-y-3" aria-busy="true">
+    <div className="mt-12 flex flex-col items-center gap-3" aria-busy="true">
       <Bone className="h-2.5 w-44" />
       <Bone className="h-20 w-72" />
       <Bone className="h-3 w-80" />
@@ -296,13 +296,17 @@ export default function LandingPage() {
     <div>
       <section className="hero-glow relative isolate overflow-hidden border-b border-border/60">
         <div aria-hidden="true" className="grid-rule pointer-events-none absolute inset-0" />
-        <div className="relative mx-auto grid w-full max-w-6xl items-center gap-10 px-4 pt-14 pb-14 sm:px-6 sm:pt-20 lg:grid-cols-[minmax(0,1fr)_auto]">
-          <div className="rise-in min-w-0">
+        {/* The mark is the centrepiece, centred under the glow; the claim, the live figure and the way in sit centred beneath it. */}
+        <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center px-4 pt-6 pb-16 text-center sm:px-6 sm:pt-10">
+          <div aria-hidden="true">
+            <ParticleLogo className="w-[min(300px,56vw)]" />
+          </div>
+          <div className="rise-in flex min-w-0 flex-col items-center">
             <div className="flex items-center gap-2">
               <span className="pulse-live" aria-hidden="true" />
               <span className="label-micro">Live Polymarket data · analysis only, no bets</span>
             </div>
-            <h1 className="mt-5 max-w-3xl text-balance text-4xl font-semibold leading-[1.05] sm:text-5xl md:text-6xl">
+            <h1 className="mt-5 max-w-4xl text-balance text-4xl font-semibold leading-[1.05] sm:text-5xl md:text-6xl">
               Follow the smart money. <span className="text-muted-foreground sm:block">See where the top 1,000 agree.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-balance text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -311,7 +315,7 @@ export default function LandingPage() {
             <Suspense fallback={<HeroFigureSkeleton />}>
               <HeroFigure />
             </Suspense>
-            <div className="mt-10 flex flex-wrap gap-3">
+            <div className="mt-10 flex flex-wrap justify-center gap-3">
               <LinkButton href="/sign-up" size="lg">
                 Start free <ArrowRight className="size-4" />
               </LinkButton>
@@ -320,10 +324,6 @@ export default function LandingPage() {
               </LinkButton>
             </div>
             <p className="mt-4 text-xs text-muted-foreground">Free plan, no card needed · Pro is ${PLANS.pro.priceMonthly} a month, cancel any time</p>
-          </div>
-          {/* The mark, demoted to the hero's right edge on wide screens. On a phone the headline and the live figure come first. */}
-          <div className="hidden lg:block" aria-hidden="true">
-            <ParticleLogo className="w-[320px]" />
           </div>
         </div>
       </section>
